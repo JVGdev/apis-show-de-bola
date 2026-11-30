@@ -1,0 +1,23 @@
+\begin{thebibliography}{}
+
+\bibitem[Docker 2026]{docker}
+Docker, I. (2026).
+\newblock Secure sandboxes for ai agents.
+\newblock Acesso em: 29 nov. 2026.
+
+\bibitem[Foundation 2026]{jmeter}
+Foundation, A.~S. (2026).
+\newblock Apache jmeter.
+\newblock Acesso em: 29 nov. 2026.
+
+\bibitem[van Steen and Tanenbaum 2016]{tanenbaum}
+van Steen, M. and Tanenbaum, A.~S. (2016).
+\newblock A brief introduction to distributed systems.
+\newblock {\em Computing}, 98(10).
+
+\bibitem[Yang 2025]{yang}
+Yang, C. (2025).
+\newblock Theoretical analysis of distributed systems and their scalability.
+\newblock {\em Advances in Computer, Signals and Systems}, 9(1).
+
+\end{thebibliography}

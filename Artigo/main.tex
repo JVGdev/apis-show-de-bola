@@ -1,9 +1,8 @@
 \documentclass[12pt]{article}
 \usepackage{sbc-template}
 \usepackage{graphicx,url}
-\usepackage[brazilian]{babel}
 
-%\usepackage[brazil]{babel}   
+\usepackage[brazil]{babel}   
 \usepackage[utf8]{inputenc}  
 \usepackage{float}
 \usepackage{multirow}
@@ -64,7 +63,22 @@
 
 \section{Introdução}
 
-Em uma sociedade cada vez mais conectada, é de grande importância o estudo e a avaliação de técnicas para que os sistemas possam funcionar em diferentes dispositivos, de maneira unificada e transparente para os usuários. O presente trabalho analisa
+Em uma sociedade cada vez mais conectada, é de grande importância
+o estudo e a avaliação de técnicas para que os sistemas possam funcionar
+em diferentes dispositivos, de maneira unificada e transparente para os usuários.
+van Steen e Tanebaum \cite{tanenbaum} afirmam que um sistema distribuído deve parecer coerente
+e único. 
+
+Além disso, a capacidade de uma aplicação em suportar o número de usuários que
+se espera que a utilize constitui um dos aspectos essenciais no desenvolvimento de aplicações distribuídas.
+Para Yang \cite{yang}, uma aplicação precisa conhecer sua capacidade de carga, pois operá-la
+sem esse entendimento, pode levá-la ao colapso por causa dos gargalos de desempenho.  
+
+Diante deste cenário, o presente trabalho tem como objetivo desenvolver, 
+e posteriormente implantar, através da plataforma Docker \cite{docker},  três 
+\textit{Application Programming Interfaces} (APIs), fazendo uso de linguagens de programação
+distintas. Após isso, serão realizados testes de carga e estresse, por meio da ferramenta
+Apache Jmeter \cite{jmeter} a fim de verificar a capacidade de desempenho da aplicação.
 
 
 \section{Implementação} 
