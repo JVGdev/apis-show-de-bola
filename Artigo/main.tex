@@ -10,14 +10,14 @@
      
 \sloppy
 
-\title{Instructions for Authors of SBC Conferences\\ Papers and Abstracts}
+\title{Instructions for Authors of SBC Conferences}
 
-\author{Luciana P. Nedel\inst{1}, Rafael H. Bordini\inst{2}, Flávio Rech
-  Wagner\inst{1}, Jomi F. Hübner\inst{3} }
+\author{Rodrigo Rigo\inst{1}, Rafael H. Bordini\inst{1}, Flávio Rech
+  Wagner\inst{1}, Jomi F. Hübner\inst{1} }
 
 \address{Instituto de Tecnologia -- Universidade de Passo Fundo
   (UPF)\\
-  Caixa Postal 15.064 -- 91.501-970 -- Passo Fundo -- RS -- Brazil
+  Caixa Postal 611 -- 99052-900 -- Passo Fundo -- RS -- Brazil
 \email{\{204123,xxxx\}@upf.br}
 }
 
@@ -67,7 +67,7 @@ Em uma sociedade cada vez mais conectada, é de grande importância
 o estudo e a avaliação de técnicas para que os sistemas possam funcionar
 em diferentes dispositivos, de maneira unificada e transparente para os usuários.
 van Steen e Tanebaum \cite{tanenbaum} afirmam que um sistema distribuído deve parecer coerente
-e único. 
+e único.
 
 Além disso, a capacidade de uma aplicação em suportar o número de usuários que
 se espera que a utilize constitui um dos aspectos essenciais no desenvolvimento de aplicações distribuídas.
@@ -83,6 +83,26 @@ Apache Jmeter \cite{jmeter} a fim de verificar a capacidade de desempenho da apl
 
 \section{Implementação} 
 
+A seguir serão apresentados detalhes do desenvolvimento das três APIs, das instâncias Docker,
+além dos testes de carga e estresse no Jmeter.
+
+\subsection{API Java}
+
+A linguagem de programação Java \cite{java} baseia-se no paradigma da orientação a objetos,
+de tipagem forte e estática. Para criar APIs, o \textit{framework}
+frequentemente empregado é o Spring Boot \cite{spring}, que será utilizado neste projeto.
+
+\subsubsection{Inicializando o Projeto} 
+
+Para criar o nosso projeto, usamos a ferramenta \textit{spring initializr} \cite{springInt}. As configurações
+podem ser visualizadas na Figura 1.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=.5\textwidth]{figSpring01.png}
+\caption{Inicializando o projeto Spring Boot.}
+\label{fig:figSpring01}
+\end{figure}
 
 \section{Testes e Resultados}
 

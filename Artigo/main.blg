@@ -3,44 +3,44 @@ Capacity: max_strings=200000, hash_size=200000, hash_prime=170003
 The top-level auxiliary file: main.aux
 The style file: sbc.bst
 Database file #1: sbc-template.bib
-You've used 4 entries,
+You've used 7 entries,
             1935 wiz_defined-function locations,
-            492 strings with 4011 characters,
-and the built_in function-call counts, 1110 in all, are:
-= -- 110
-> -- 34
-< -- 4
-+ -- 12
-- -- 10
-* -- 78
-:= -- 217
-add.period$ -- 12
-call.type$ -- 4
-change.case$ -- 25
-chr.to.int$ -- 4
-cite$ -- 4
-duplicate$ -- 46
-empty$ -- 73
-format.name$ -- 16
-if$ -- 205
+            505 strings with 4143 characters,
+and the built_in function-call counts, 1845 in all, are:
+= -- 188
+> -- 55
+< -- 7
++ -- 18
+- -- 16
+* -- 123
+:= -- 364
+add.period$ -- 21
+call.type$ -- 7
+change.case$ -- 43
+chr.to.int$ -- 7
+cite$ -- 7
+duplicate$ -- 76
+empty$ -- 118
+format.name$ -- 25
+if$ -- 340
 int.to.chr$ -- 1
 int.to.str$ -- 0
 missing$ -- 2
-newline$ -- 23
-num.names$ -- 12
-pop$ -- 13
+newline$ -- 38
+num.names$ -- 21
+pop$ -- 22
 preamble$ -- 1
-purify$ -- 25
+purify$ -- 43
 quote$ -- 0
-skip$ -- 43
+skip$ -- 70
 stack$ -- 0
-substring$ -- 50
+substring$ -- 86
 swap$ -- 2
 text.length$ -- 0
 text.prefix$ -- 0
 top$ -- 0
-type$ -- 24
+type$ -- 42
 warning$ -- 0
-while$ -- 8
+while$ -- 14
 width$ -- 0
-write$ -- 52
+write$ -- 88
