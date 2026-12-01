@@ -83,7 +83,8 @@ Apache Jmeter \cite{jmeter} a fim de verificar a capacidade de desempenho da apl
 
 \section{Implementação} 
 
-A seguir serão apresentados detalhes do desenvolvimento das três APIs, das instâncias Docker,
+A seguir serão apresentados detalhes do desenvolvimento das três APIs, implementadas
+nas linguagens Java, Fortran e Python, respectivamente, das instâncias Docker,
 além dos testes de carga e estresse no Jmeter.
 
 \subsection{API Java}
@@ -95,7 +96,7 @@ frequentemente empregado é o Spring Boot \cite{spring}, que será utilizado nes
 \subsubsection{Inicializando o Projeto} 
 
 Para criar o nosso projeto, usamos a ferramenta \textit{spring initializr} \cite{springInt}. As configurações
-podem ser visualizadas na Figura 1.
+podem ser visualizadas na Figura \ref{fig:figSpring01}.
 
 \begin{figure}[ht]
 \centering
@@ -103,6 +104,46 @@ podem ser visualizadas na Figura 1.
 \caption{Inicializando o projeto Spring Boot.}
 \label{fig:figSpring01}
 \end{figure}
+
+\subsubsection{Estrutura do Projeto}
+
+Após inicializar o projeto, criamos os pacotes \textit{model}, \textit{controller}, 
+\textit{service} e \textit{repository}, que desempenharão as seguintes funções:
+\begin{itemize}
+\item \textit{model}: Corresponde à entidade dos dados. Nela, estará contida a entidade \textit{User};
+\item \textit{controller}: Recebe a solicitação externa, verifica o formato dos dados de entrada, aciona o \textit{service} e retorna a resposta. Vai receber a classe \textit{UserController};
+\item \textit{service}: Aplica as regras de negócio e realiza validações lógicas. Terá a classe \textit{UserService};
+\item \textit{repository}: É responsável pela comunicação com o banco de dados, que, neste caso, é o PostgreSQL \cite{postgresql}; nela, será incluída a \textit{interface UserRepository}.
+\end{itemize}
+
+\subsubsection{Docker e Banco de Dados}
+
+Por fim, finalizamos criando o \textit{Dockerfile}, arquivo de texto com as instruções
+para constuir a imagem Docker (Figura ~\ref{fig:spring02}). Imagem é o modelo que define o ambiente e os arquivos necessário para
+criar o contêiner que será instanciado posteriormente. O arquivo está configurado em um formato que divide
+o processo em duas partes: a primeira compila o projeto Java usando o Maven
+ e a segunda cria uma imagem final apenas para rodar o aplicativo.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=.5\textwidth]{springDocker01.png}
+\caption{Criando o \textit{Dockerfile}.}
+\label{fig:spring02}
+\end{figure}
+
+Além disso, atualizamos o arquivo \textit{application.properties} (Figura~\ref{fig:spring03}),
+responsável por configurar aplicações desenvolvidas no \textit{Spring Boot}. Nela, adicionamos
+as credenciais de acesso e o comportamento da aplicação Java em relação ao banco de dados
+PostgreSQL.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=.5\textwidth]{spring03.png}
+\caption{Modificando o \textit{application.properties}.}
+\label{fig:spring03}
+\end{figure}
+
+
 
 \section{Testes e Resultados}
 
