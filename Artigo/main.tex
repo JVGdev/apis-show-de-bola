@@ -177,9 +177,73 @@ Para o desenvolvimento de APIs, os \textit{frameworks} mais populares são FastA
 
 \subsubsection{Estrutura do Projeto}
 
+\subsection{Gateway}
+
+Para permitir a escalabilidade horizontal, cada API é executada em várias réplicas idênticas, e um \textit{gateway} recebe todas as requisições e as distribui entre elas \cite{tanenbaum}. O \textit{gateway} foi implementado em Go \cite{golang}. 
+
+O algoritmo de balanceamento escolhido foi o \textit{Round Robin}: um contador atômico, incrementado a cada requisição, indica a réplica da vez (o contador módulo o número de réplicas). A escolha se justifica porque as réplicas são idênticas (mesma imagem e mesmo limite de recursos), as APIs não guardam estado entre requisições (o estado fica no PostgreSQL) e as operações do CRUD têm custo semelhante.
+
+\subsection{Contêineres}
+
+Cada API e o \textit{gateway} possuem seu próprio \textit{Dockerfile}. Um único arquivo \texttt{docker-compose.yml} sobe todo o ambiente: o PostgreSQL 17, três réplicas de cada API e o \textit{gateway}. As APIs compartilham o banco, mas cada uma cria seu próprio esquema. Para uma comparação justa, cada réplica é limitada a 1 CPU e 512 MB de memória. O limite de conexões do PostgreSQL foi elevado de 100 para 500, pois, sob carga, os \textit{pools} de conexão das nove réplicas ultrapassariam o padrão.
+
 
 \section{Testes e Resultados}
 
+\subsection{Metodologia}
+
+Os testes foram executados com o Apache JMeter 5.6.3 \cite{jmeter}, na mesma máquina que hospedava os contêineres (processador Intel Core 3 100U com 8 \textit{threads}, 32 GB de RAM, Fedora Linux 45 e Docker 29). Executa em laço, sem pausas, o CRUD completo: \texttt{POST}, \texttt{GET} por \textit{id}, \texttt{PUT}, \texttt{GET} da lista e \texttt{DELETE}. Como cada iteração remove o usuário que criou, a tabela não cresce durante o teste. Todas as requisições passam pelo \textit{gateway}, com três réplicas por API, e cada API foi testada separadamente.
+
+No teste de carga, o número de usuários simultâneos foi aumentado gradualmente (10, 50, 100 e 200). No teste de estresse, a carga continuou subindo (400 e 800) para identificar o ponto de saturação. Cada nível durou 60 s, com 10 s de \textit{ramp-up}, e as medições foram precedidas de 30 s de aquecimento, descartados. O tempo médio de resposta, o percentil 95 (p95), o \textit{throughput} e o percentual de erros foram obtidos dos resultados do JMeter; o consumo de CPU e memória, por amostragem do \texttt{docker stats}, somando as réplicas de cada API.
+
+\subsection{Resultados}
+
+A Tabela~\ref{tab:resultados} resume três níveis de carga, e a Figura~\ref{fig:resultados} mostra a evolução do \textit{throughput} e do tempo médio em todos os níveis. Nenhuma API deixou de responder: o maior percentual de erros foi de 0,2\%, na API Spring com 800 usuários. Em todos os cenários, o \textit{gateway} usou no máximo 25\% de um núcleo de CPU e não foi o gargalo.
+
+\begin{table}[ht]
+\centering
+\caption{Resultados com três réplicas por API. CPU em \% de um núcleo (limite de
+300\%); memória é o pico da soma das réplicas.}
+\label{tab:resultados}
+\small
+\begin{tabular}{lrrrrrrr}
+\hline
+\textbf{API} & \textbf{Usuários} & \textbf{Médio (ms)} & \textbf{p95 (ms)} &
+\textbf{Req/s} & \textbf{Erros (\%)} & \textbf{CPU (\%)} & \textbf{Mem. (MB)} \\
+\hline
+\multirow{3}{*}{Python}  & 10  & 10,6   & 24    & 868,7 & 0,0 & 178 & 455  \\
+                         & 100 & 94,3   & 326   & 971,8 & 0,0 & 257 & 478  \\
+                         & 800 & 2173,0 & 7433  & 329,1 & 0,0 & 271 & 588  \\
+\hline
+\multirow{3}{*}{Spring}  & 10  & 55,5   & 290   & 166,0 & 0,0 & 228 & 1312 \\
+                         & 100 & 444,1  & 2411  & 204,3 & 0,0 & 264 & 1395 \\
+                         & 800 & 4181,2 & 15201 & 166,3 & 0,2 & 260 & 1511 \\
+\hline
+\multirow{3}{*}{Fortran} & 10  & 16,5   & 56    & 556,7 & 0,0 & 18  & 17   \\
+                         & 100 & 163,2  & 538   & 560,5 & 0,0 & 18  & 20   \\
+                         & 800 & 1458,0 & 3286  & 492,8 & 0,0 & 22  & 33   \\
+\hline
+\end{tabular}
+\end{table}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=.49\textwidth]{throughput.png}
+\hfill
+\includegraphics[width=.49\textwidth]{tempo_medio.png}
+\caption{\textit{Throughput} (esquerda) e tempo médio de resposta (direita) por
+número de usuários simultâneos.}
+\label{fig:resultados}
+\end{figure}
+
+A API Python obteve o maior \textit{throughput}, com pico de 971,8 req/s com 100 usuários, que marca seu ponto de saturação: nesse nível, a CPU das réplicas chega a 257\% dos 300\% disponíveis. Acima disso, o desempenho se degrada: com 800 usuários, o \textit{throughput} cai para 329,1 req/s e o tempo médio passa de 2 s.
+
+A API Fortran atingiu seu máximo, 587,6 req/s, já com 50 usuários, e manteve entre 470 e 590 req/s até 800 usuários, com a CPU das réplicas em apenas 17\% a 22\%. O limite, portanto, não é o processamento: cada réplica foi executada com um único processo FastCGI (\texttt{WORKERS=1}), que atende uma requisição por vez enquanto espera o banco. Com 100 usuários, todas as operações levaram cerca de 160 ms, independentemente do tipo, o que indica que o tempo é dominado pela fila. Em contrapartida, a API Fortran usou no máximo 33 MB de memória somando as três réplicas, contra 588 MB da Python e 1511 MB da Spring. Por montar o JSON das respostas no próprio SQL, foi também a que mais exigiu CPU do PostgreSQL (43\% a 60\% de um núcleo).
+
+A API Spring teve o menor \textit{throughput}, entre 166 e 204 req/s, e já estava saturada com 10 usuários, com a CPU das réplicas entre 228\% e 276\% dos
+300\% disponíveis. A causa está no cadastro: com 10 usuários, o \texttt{POST} levou 198 ms, contra 11 ms do \texttt{GET} por \textit{id}, porque a senha é protegida com BCrypt \cite{bcrypt}, um algoritmo deliberadamente custoso. As APIs Python e Fortran armazenam a senha com SHA-256 com \textit{salt} e em texto puro, respectivamente; nas operações de escrita, portanto, a diferença reflete mais a escolha de segurança do que o \textit{framework}. A Spring também foi a que mais consumiu memória (1,3 a 1,5 GB), em razão da JVM, e a única com erros: a partir de 400 usuários, algumas requisições, quase todas de cadastro, ultrapassaram o limite de 30 s do \textit{gateway}.
+
+Após a saturação, o tempo de resposta cresce em proporção ao número de usuários, como prevê a Lei de Little \cite{little} para um sistema com número fixo de clientes ($W \approx N/X$). Na API Spring com 800 usuários, por exemplo, $800/166 \approx 4,8$ s, próximo dos 4,2 s medidos.
 
 \section{Conclusão}
 
