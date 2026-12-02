@@ -1,0 +1,4 @@
+# Resultados brutos (JTL, docker stats, relatórios HTML) são grandes;
+# o resumo.csv e os gráficos ficam versionáveis.
+resultados/*/
+!resultados/graficos/
