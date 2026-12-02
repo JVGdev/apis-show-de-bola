@@ -1,15 +1,15 @@
 # Fdb version 4
-["bibtex main"] 1796209734.46216 "main.aux" "main.bbl" "main" 1796209734.78777 0
+["bibtex main"] 1796223995.24132 "main.aux" "main.bbl" "main" 1796223995.56944 0
   "./sbc-template.bib" 1796209526.81343 3681 d66a84c2e5b7ee63ca5a59ede294fef9 ""
   "./sbc.bst" 1795126047.37231 21863 e2f961827e28074ef5a2bc27ccb7b310 ""
-  "main.aux" 1796209734.75047 3344 5438cca307e60c78603ce022a6bb6694 "pdflatex"
+  "main.aux" 1796223995.52348 3344 291afd202beaf3e82d33042b4c70283d "pdflatex"
   (generated)
   "main.bbl"
   "main.blg"
   (rewritten before read)
-["pdflatex"] 1796209734.47197 "/home/rodrigo/Documentos/AULAS FACULDADE/VI/SISTEMAS DISTRIBUÍDOS/apis-show-de-bola/Artigo/main.tex" "main.pdf" "main" 1796209734.78789 0
+["pdflatex"] 1796223995.25597 "/home/rodrigo/Documentos/AULAS FACULDADE/VI/SISTEMAS DISTRIBUÍDOS/apis-show-de-bola/Artigo/main.tex" "main.pdf" "main" 1796223995.56963 0
   "/etc/texmf/web2c/texmf.cnf" 1795172141.54436 475 c0e671620eb5563b2130f56340a5fde8 ""
-  "/home/rodrigo/Documentos/AULAS FACULDADE/VI/SISTEMAS DISTRIBUÍDOS/apis-show-de-bola/Artigo/main.tex" 1796209733.96798 9231 a599432c776fa98c7711cf2e21b81b7d ""
+  "/home/rodrigo/Documentos/AULAS FACULDADE/VI/SISTEMAS DISTRIBUÍDOS/apis-show-de-bola/Artigo/main.tex" 1796223994.70148 9231 06831e3a7f34b0d684b68edd62910737 ""
   "/usr/share/texlive/texmf-dist/fonts/enc/dvips/base/8r.enc" 1165713224 4850 80dc9bab7f31fb78a000ccfed0e27cab ""
   "/usr/share/texlive/texmf-dist/fonts/tfm/adobe/courier/pcrr7t.tfm" 1136768653 960 379cc0019370a9e0208a0a3f949f847a ""
   "/usr/share/texlive/texmf-dist/fonts/tfm/adobe/courier/pcrr8r.tfm" 1136768653 1292 bd42be2f344128bff6d35d98474adfe3 ""
@@ -88,15 +88,15 @@
   "/usr/share/texmf/web2c/texmf.cnf" 1769369718 41603 27f93b3067076450172040dcd57ca8b3 ""
   "/var/lib/texmf/fonts/map/pdftex/updmap/pdftex.map" 1795172145 37123 e96a8f56fceba09e5a39a8d32fe4b081 ""
   "/var/lib/texmf/web2c/pdftex/pdflatex.fmt" 1795172162 2237501 7d947bc2a610f6388d985a2a29569363 ""
+  "SpringDocker01.png" 1796223918.04285 27366 b3efcb7474c2635249f2f794f5ee9165 ""
   "caption2.sty" 1795126047.37081 15189 50845fba222dc25666abc3397b231fab ""
   "figSpring01.png" 1796036024.28814 123923 903d8556d2148da35949ce8ed8eafae1 ""
   "logo.png" 1795126047.37131 8571 ed8bd83acf89047b2b1db3f0aaefb778 ""
-  "main.aux" 1796209734.75047 3344 5438cca307e60c78603ce022a6bb6694 "pdflatex"
-  "main.bbl" 1796209734.47048 2502 ebd1b4004817557c05122048a3d7102d "bibtex main"
-  "main.tex" 1796209733.96798 9231 a599432c776fa98c7711cf2e21b81b7d ""
+  "main.aux" 1796223995.52348 3344 291afd202beaf3e82d33042b4c70283d "pdflatex"
+  "main.bbl" 1796223995.25252 2502 ebd1b4004817557c05122048a3d7102d "bibtex main"
+  "main.tex" 1796223994.70148 9231 06831e3a7f34b0d684b68edd62910737 ""
   "sbc-template.sty" 1795126047.37131 5272 60c7542475619f1475d8627e101baa37 ""
   "spring03.png" 1796134888.10415 160452 2116229b25ae5acd8ef72171575cbcd4 ""
-  "springDocker01.png" 1796037294.94153 27078 36b7552e51aca04708dacdfb74955490 ""
   (generated)
   "main.aux"
   "main.log"
