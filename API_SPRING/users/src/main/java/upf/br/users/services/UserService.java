@@ -4,6 +4,7 @@ import java.util.List;
 import java.util.Optional;
 
 import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.context.annotation.Bean;
 import org.springframework.stereotype.Service;
 
 import lombok.RequiredArgsConstructor;
@@ -17,6 +18,7 @@ public class UserService {
     private final UserRepository repo;
     private final PasswordEncoder encoder;
 
+    @Bean
     public User register (User user) {
         user.setId(null); // o id é sempre gerado pelo banco
         user.setPassword(encoder.encode(user.getPassword()));
