@@ -12,12 +12,13 @@ public class User {
     @GeneratedValue(strategy =  GenerationType.SEQUENCE)
     private Long id;
 
-    private String nome;
+    private String name;
 
     private String email;
 
-    @Column(unique = true)
-    private String username;
+    // "user" é palavra reservada no PostgreSQL, por isso o nome da coluna vai entre aspas.
+    @Column(name = "\"user\"", unique = true)
+    private String user;
 
     private String password;
 }

@@ -20,7 +20,7 @@ import upf.br.users.model.User;
 
 @Controller
 @RestController
-@RequestMapping("api/v1/users")
+@RequestMapping("/users")
 public class UserController {
 
     @Autowired
@@ -41,8 +41,9 @@ public class UserController {
         return ResponseEntity.status(HttpStatus.CREATED).body(userService.register(user));
     }
 
-    @PutMapping
-    public ResponseEntity<User> update (@RequestBody User user) {
+    @PutMapping("/{id}")
+    public ResponseEntity<User> update (@PathVariable Long id, @RequestBody User user) {
+        user.setId(id);
         return ResponseEntity.status(HttpStatus.OK).body(userService.update(user));
     }
 
