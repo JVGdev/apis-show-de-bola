@@ -10,6 +10,11 @@ Docker, I. (2026).
 \newblock Secure sandboxes for ai agents.
 \newblock Acesso em: 29 nov. 2026.
 
+\bibitem[Fielding 2000]{rest}
+Fielding, R.~T. (2000).
+\newblock Architectural styles and the design of network-based software architectures.
+\newblock Acesso em: 29 dez. 2026.
+
 \bibitem[Foundation 2026]{jmeter}
 Foundation, A.~S. (2026).
 \newblock Apache jmeter.
@@ -20,10 +25,30 @@ Group, P. G.~D. (1995).
 \newblock Postgresql: The world's most advanced open source relational database.
 \newblock Acesso em: 01 dez. 2026.
 
+\bibitem[Group. 2026]{LibPQ}
+Group., P. G.~D. (2026).
+\newblock Postgresql documentation: libpq.
+\newblock Acesso em: 29 dez. 2026.
+
+\bibitem[IBM 1950]{Fortran}
+IBM (1950).
+\newblock Fortran programming languange.
+\newblock Acesso em: 29 dez. 2026.
+
 \bibitem[Johnson 2014]{spring}
 Johnson, R. (2014).
 \newblock Spring boot.
 \newblock Acesso em: 30 nov. 2026.
+
+\bibitem[Open~Market 1996a]{LibFastCGI}
+Open~Market, I. (1996a).
+\newblock Fastcgi developer's kit.
+\newblock Acesso em: 29 dez. 2026.
+
+\bibitem[Open~Market 1996b]{FastCgi}
+Open~Market, I. (1996b).
+\newblock Fastcgi specification.
+\newblock Acesso em: 29 dez. 2026.
 
 \bibitem[Spring 2014]{springInt}
 Spring (2014).
