@@ -1,0 +1,96 @@
+# Ambiente completo: PostgreSQL + 3 APIs (com réplicas) + gateway Round Robin.
+#
+#   docker compose up --build
+#
+# Tudo passa pelo gateway em http://localhost:8080 :
+#   /python/users   -> api-python  (FastAPI)
+#   /spring/users   -> api-spring  (Spring Boot)
+#   /fortran/users  -> api-fortran (Fortran + FastCGI)
+#   /gateway/status -> réplicas que o gateway enxerga no momento
+#
+# Réplicas: PYTHON_REPLICAS / SPRING_REPLICAS / FORTRAN_REPLICAS (padrão 3), ex.:
+#   PYTHON_REPLICAS=1 docker compose up --build
+# ou com o ambiente no ar (o gateway descobre as novas réplicas sozinho):
+#   docker compose up -d --scale api-python=5
+
+# Mesmo limite de recursos para cada réplica, para a comparação ser justa.
+x-api-resources: &api-resources
+  limits:
+    cpus: "1"
+    memory: 512M
+
+services:
+  postgres:
+    image: postgres:17
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: usersdb
+    # O padrão (100) não aguenta os pools de conexão de 9 réplicas sob carga.
+    command: ["postgres", "-c", "max_connections=500"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d usersdb"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  api-python:
+    build: ./api-python
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: postgresql+asyncpg://postgres:postgres@postgres:5432/usersdb
+      DB_SCHEMA: python_schema
+    deploy:
+      replicas: ${PYTHON_REPLICAS:-3}
+      resources: *api-resources
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  api-spring:
+    build: ./API_SPRING/users
+    restart: unless-stopped
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/usersdb
+      SPRING_DATASOURCE_USERNAME: postgres
+      SPRING_DATASOURCE_PASSWORD: postgres
+      # Imprimir cada SQL no terminal derruba o desempenho nos testes de carga.
+      SPRING_JPA_SHOW_SQL: "false"
+      # Schema próprio da API (chaves com "." não dão para passar como variável comum).
+      SPRING_APPLICATION_JSON: >-
+        {"spring.jpa.properties.hibernate.default_schema": "spring",
+         "spring.jpa.properties.hibernate.hbm2ddl.create_namespaces": true,
+         "spring.jpa.properties.hibernate.format_sql": false}
+    deploy:
+      replicas: ${SPRING_REPLICAS:-3}
+      resources: *api-resources
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  api-fortran:
+    build: ./API_FORTRAN
+    init: true
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: postgresql://postgres:postgres@postgres:5432/usersdb
+      WORKERS: 1
+    deploy:
+      replicas: ${FORTRAN_REPLICAS:-3}
+      resources: *api-resources
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  gateway:
+    build: ./gateway
+    restart: unless-stopped
+    environment:
+      ROUTES: /python=api-python:8000,/spring=api-spring:8080,/fortran=api-fortran:8080
+      REFRESH_INTERVAL: 5s
+    ports:
+      - "8080:8080"
+    depends_on:
+      - api-python
+      - api-spring
+      - api-fortran

@@ -5,6 +5,7 @@ import java.util.Optional;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.context.annotation.Bean;
 import org.springframework.stereotype.Service;
 
 import lombok.RequiredArgsConstructor;
@@ -19,6 +20,7 @@ public class UserService {
     private final UserRepository repo;
     private final PasswordEncoder encoder;
 
+    @Bean
     public User register (User user) {
         user.setPassword(encoder.encode(user.getPassword()));
         return repo.save(user);
