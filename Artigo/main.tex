@@ -12,7 +12,7 @@
 
 \title{Instructions for Authors of SBC Conferences}
 
-\author{Rodrigo Rigo\inst{1}, Rafael H. Bordini\inst{1}, Flávio Rech
+\author{Rodrigo Rigo\inst{1}, João Vitor Giacomolli\inst{1}, Flávio Rech
   Wagner\inst{1}, Jomi F. Hübner\inst{1} }
 
 \address{Instituto de Tecnologia -- Universidade de Passo Fundo
@@ -142,6 +142,29 @@ PostgreSQL.
 \caption{Modificando o \textit{application.properties}.}
 \label{fig:spring03}
 \end{figure}
+
+\subsection{API Fortran}
+
+Fortran\cite{Fortran} é uma linguagem criada com fórmulas matemáticas como seu principal ingrediente. Ou seja, ela não foi criada para interagir com bancos de dados diretamente, muito menos receber e enviar requisições HTTP e agir como uma API. Esta implementação foi uma tentativa de utilizar Fortran completamente fora de seu ambiente natural. 
+
+A técnica escolhida foi utilizar a linguagem como um roteador entre bibliotecas escritas em C, Libfcgi\cite{LibFastCGI} e LibPQ\cite{LibPQ}, que são respectivamente referentes à FastCGI\cite{FastCgi} e PostgresSql\cite{postgresql}.
+
+\subsubsection{Definindo estrutura} 
+
+O primeiro passo foi estudar às bibliotecas escolhidas e anotar como seria o caminho puramente por chamada de função. Foi escolhido uma série de funções mais retrógradas por terem uma melhor adaptação à estrutura do Fortran. Mais especificamente, foram utilizadas as versões não thread-safe da Libfcgi, bem como as funções principais da LibPQ, somente o necessário para cumprir os requisitos de desenvolvimento e de entrega.
+
+\subsubsection{Ligações com o C}
+
+A mecânica chave da linguagem Fortran utilizada nessa implementação, foi a capacidade da linguagem de possibilitar a criação de interfaces Fortran que se conectam de forma quase direta com funções em código C - nesse caso, as bibliotecas. Logo, grande parte do processo de desenvolvimento, bem como onde o maior número de linhas e tempo de esforço aconteceram, foram nos módulos responsáveis por fazer a ligação do código C e do núcleo em Fortran.
+O processo em si não é complexo em si, porém requer atenção aos tipos de variáveis, uma vez que a a tipagem em Fortran deve corresponder ao tipo em C.
+
+
+\subsubsection{API de fato}
+
+Após termos os módulos de ligação prontos, começamos de fato a implementação da API, tentando seguir moldes de estrutura modernos bem como o modelo REST\cite{rest}. Criou-se um módulo especificamente para lidar com a parte intermediaria das ações relacionados à tabela de usuários, e um programa principal que chama as funções dos módulos desenvolvidos como um orquestrador.
+
+Num fluxo geral de funcionamento, a conexão com o banco de dados é iniciada e então o programa entra em espera por requests em uma porta definida pelo próprio código. O programa processa um único chamado por vez por si só, mas utiliza de forks para responder à mais de um request ao mesmo tempo. Um ponto de melhoria seria a utilização de threads e multiprogramação avançada. 
+
 
 
 
