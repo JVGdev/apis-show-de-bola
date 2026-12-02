@@ -13,7 +13,7 @@ Docker, I. (2026).
 \bibitem[Fielding 2000]{rest}
 Fielding, R.~T. (2000).
 \newblock Architectural styles and the design of network-based software architectures.
-\newblock Acesso em: 29 dez. 2026.
+\newblock Acesso em: 01 dez. 2026.
 
 \bibitem[Foundation 2026]{jmeter}
 Foundation, A.~S. (2026).
@@ -28,12 +28,17 @@ Group, P. G.~D. (1995).
 \bibitem[Group. 2026]{LibPQ}
 Group., P. G.~D. (2026).
 \newblock Postgresql documentation: libpq.
-\newblock Acesso em: 29 dez. 2026.
+\newblock Acesso em: 01 dez. 2026.
+
+\bibitem[Holovaty and Willison 2003]{django}
+Holovaty, A. and Willison, S. (2003).
+\newblock Django rest framework.
+\newblock Acesso em: 02 dez. 2026.
 
 \bibitem[IBM 1950]{Fortran}
 IBM (1950).
 \newblock Fortran programming languange.
-\newblock Acesso em: 29 dez. 2026.
+\newblock Acesso em: 01 dez. 2026.
 
 \bibitem[Johnson 2014]{spring}
 Johnson, R. (2014).
@@ -43,22 +48,42 @@ Johnson, R. (2014).
 \bibitem[Open~Market 1996a]{LibFastCGI}
 Open~Market, I. (1996a).
 \newblock Fastcgi developer's kit.
-\newblock Acesso em: 29 dez. 2026.
+\newblock Acesso em: 01 dez. 2026.
 
 \bibitem[Open~Market 1996b]{FastCgi}
 Open~Market, I. (1996b).
 \newblock Fastcgi specification.
-\newblock Acesso em: 29 dez. 2026.
+\newblock Acesso em: 01 dez. 2026.
+
+\bibitem[Ramírez 2018]{fastapi}
+Ramírez, S. (2018).
+\newblock Fastapi framework.
+\newblock Acesso em: 02 dez. 2026.
+
+\bibitem[Ronacher 2010]{flask}
+Ronacher, A. (2010).
+\newblock Flask framework.
+\newblock Acesso em: 02 dez. 2026.
 
 \bibitem[Spring 2014]{springInt}
 Spring (2014).
 \newblock spring initializr.
 \newblock Acesso em: 30 nov. 2026.
 
+\bibitem[van Rossum 1991]{python}
+van Rossum, G. (1991).
+\newblock Python documentation.
+\newblock Acesso em: 02 dez. 2026.
+
 \bibitem[van Steen and Tanenbaum 2016]{tanenbaum}
 van Steen, M. and Tanenbaum, A.~S. (2016).
 \newblock A brief introduction to distributed systems.
 \newblock {\em Computing}, 98(10).
+
+\bibitem[Wikipédia 2026]{pyWiki}
+Wikipédia, A. e.~l. (2026).
+\newblock Python.
+\newblock Acesso em: 02 dez. 2026.
 
 \bibitem[Yang 2025]{yang}
 Yang, C. (2025).

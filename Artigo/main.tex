@@ -165,7 +165,17 @@ Após termos os módulos de ligação prontos, começamos de fato a implementaç
 
 Num fluxo geral de funcionamento, a conexão com o banco de dados é iniciada e então o programa entra em espera por requests em uma porta definida pelo próprio código. O programa processa um único chamado por vez por si só, mas utiliza de forks para responder à mais de um request ao mesmo tempo. Um ponto de melhoria seria a utilização de threads e multiprogramação avançada. 
 
+\subsection{API Python}
 
+Python \cite{python} é uma linguagem de programação de alto nível, 
+interpretada e multiparadigma, criada por Guido van Rossum e lançada em 1991. 
+Ela prioriza a legibilidade do código, usa indentação obrigatória para definir blocos 
+e possui tipagem dinâmica. \cite{pyWiki}.
+
+Para o desenvolvimento de APIs, os \textit{frameworks} mais populares são FastAPI 
+\cite{fastapi} (utilizado neste projeto), Django \cite{django} e Flask \cite{flask}.
+
+\subsubsection{Estrutura do Projeto}
 
 
 \section{Testes e Resultados}
