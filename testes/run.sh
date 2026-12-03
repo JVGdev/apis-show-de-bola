@@ -53,7 +53,17 @@ coletar_stats() {
 }
 trap 'kill $(jobs -p) 2>/dev/null || true' EXIT
 
+# Esvazia a tabela da API. Iterações interrompidas no fim de cada nível deixam
+# usuários sem DELETE, e o GET /users devolve a tabela inteira: sem limpar, o
+# custo da lista cresceria de um nível (e de uma rodada) para o outro.
+# Sem RESTART IDENTITY: o Hibernate da Spring reserva blocos da sequência.
+[ "$API" = python ] && SCHEMA=python_schema || SCHEMA=$API
+limpar_tabela() {
+    docker compose exec -T postgres psql -U postgres -d usersdb -q -c "TRUNCATE $SCHEMA.users" > /dev/null
+}
+
 echo "== $API ($REPLICAS réplicas): aquecimento de ${WARMUP}s"
+limpar_tabela
 rodar 20 "$WARMUP" "$OUT/aquecimento.jtl" "$OUT/aquecimento.log" > /dev/null
 rm -f "$OUT/aquecimento.jtl" "$OUT/aquecimento.log"
 
@@ -62,6 +72,7 @@ for users in "${LEVELS[@]}"; do
     rm -rf "$dir"
     mkdir -p "$dir"
     echo "== $API ($REPLICAS réplicas): $users usuários simultâneos por ${DURATION}s"
+    limpar_tabela
     coletar_stats > "$dir/stats.csv" &
     stats_pid=$!
     rodar "$users" "$DURATION" "$dir/results.jtl" "$dir/jmeter.log" -e -o "$dir/relatorio" | grep -E '^summary =' || true

@@ -158,8 +158,8 @@ def tempo_por_operacao(ops):
         ax.set_ylabel("Tempo médio (ms)")
         ax.set_title(f"{nivel} usuários simultâneos", loc="left", fontsize=9)
         grade(ax)
-    axes[0].legend(frameon=False, fontsize=8, loc="upper right")
-    fig.tight_layout()
+    legenda_topo(fig, [Patch(color=cor(a), label=nome(a)) for a in APIS])
+    fig.tight_layout(rect=(0, 0, 1, 0.92))
     salvar(fig, "tempo_por_operacao.png")
 
 
@@ -325,11 +325,6 @@ def distribuicao_tempos(jtls):
             continue
         xs = np.percentile(tempos, pcts)
         ax.plot(np.maximum(xs, 0.5), pcts, color=cor(api), linewidth=1.8, label=nome(api))
-        # rótulo onde a curva não cruza as outras: à esquerda (Python, Fortran) ou à direita (Spring)
-        pct, lado = {"python": (30, -1), "fortran": (88, -1), "spring": (50, 1)}[api]
-        ax.annotate(curto(api), (max(np.percentile(tempos, pct), 0.5), pct), xytext=(5 * lado, 0),
-                    textcoords="offset points", ha="left" if lado > 0 else "right", va="center",
-                    fontsize=8, color=TINTA)
     ax.axhline(95, color=EIXO, linewidth=0.8, zorder=0)
     ax.annotate("p95", (0, 95), xycoords=("axes fraction", "data"), xytext=(3, 3),
                 textcoords="offset points", ha="left", va="bottom", fontsize=8, color=TINTA_2)
@@ -430,9 +425,8 @@ def cpu_gateway(resumo):
     inclinacao = (x @ y) / (x @ x)  # reta pela origem (mínimos quadrados)
     xmax = x.max() * 1.08
     ax.plot([0, xmax], [0, inclinacao * xmax], color=EIXO, linewidth=1, zorder=0)
-    ax.annotate(f"≈ {inclinacao * 1000:.0f}% de 1 núcleo\na cada 1000 req/s".replace(".", ","),
-                (500, inclinacao * 500), xytext=(-4, 8), textcoords="offset points",
-                ha="right", va="bottom", fontsize=8, color=TINTA_2)
+    ax.text(0.03, 0.68, f"reta: ≈ {inclinacao * 1000:.0f}% de 1 núcleo\na cada 1000 req/s",
+            transform=ax.transAxes, ha="left", va="top", fontsize=8, color=TINTA_2)
     ax.set_xlim(0, xmax)
     ax.set_ylim(0, max(y.max(), inclinacao * xmax) * 1.15)
     ax.xaxis.set_major_formatter(NUM)

@@ -168,7 +168,8 @@ def graficos(linhas):
         ax.set_ylabel(titulo)
         ax.set_ylim(bottom=0)
         ax.grid(axis="y", color="#e7e7e7", linewidth=0.8)
-        ax.legend(frameon=False, fontsize=8)
+        # Legenda acima do gráfico: dentro dele, acaba cobrindo alguma linha.
+        ax.legend(frameon=False, fontsize=8, ncol=3, loc="lower center", bbox_to_anchor=(0.5, 1.0))
         fig.tight_layout()
         # Rótulos no fim das linhas, afastados verticalmente quando as linhas terminam juntas.
         fig.canvas.draw()
