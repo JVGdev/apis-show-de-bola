@@ -12,13 +12,12 @@
 
 \title{Instructions for Authors of SBC Conferences}
 
-\author{Rodrigo Rigo\inst{1}, João Vitor Giacomolli\inst{1}, Flávio Rech
-  Wagner\inst{1}, Jomi F. Hübner\inst{1} }
+\author{Rodrigo Rigo\inst{1}, João Vitor Giacomolli\inst{1}, Artur Ricieri Trentini Benedetti\inst{1}, Grégori Yago Kempf\inst{1} }
 
 \address{Instituto de Tecnologia -- Universidade de Passo Fundo
   (UPF)\\
   Caixa Postal 611 -- 99052-900 -- Passo Fundo -- RS -- Brazil
-\email{\{204123,xxxx\}@upf.br}
+\email{\{204123,203721,205125,204034\}@upf.br}
 }
 
 
@@ -43,21 +42,11 @@
 
 
 \begin{abstract}
-  This meta-paper describes the style to be used in articles and short papers
-  for SBC conferences. For papers in English, you should add just an abstract
-  while for the papers in Portuguese, we also ask for an abstract in
-  Portuguese (``resumo''). In both cases, abstracts should not have more than
-  10 lines and must be in the first page of the paper.
+  This paper describes the development process and study of three APIs made in distinct languages: Java, Fortran and Python. After development was done, the three APIs were tested and evaluated together through the same test sequence. The results were then compared agaisn't each other in different points.
 \end{abstract}
      
 \begin{resumo} 
-  Este meta-artigo descreve o estilo a ser usado na confecção de artigos e
-  resumos de artigos para publicação nos anais das conferências organizadas
-  pela SBC. É solicitada a escrita de resumo e abstract apenas para os artigos
-  escritos em português. Artigos em inglês deverão apresentar apenas abstract.
-  Nos dois casos, o autor deve tomar cuidado para que o resumo (e o abstract)
-  não ultrapassem 10 linhas cada, sendo que ambos devem estar na primeira
-  página do artigo.
+    Este artigo descreve o processo de desenvolvimento e estudo de três APIs em linguagens distintas: Java, Fortran e Python. Após o desenvolvimento, as três APIs foram testadas e avaliadas em conjunto sobre uma bateria de testes equivalente. Os resultados foram então comparados entre si em diversos âmbitos.
 \end{resumo}
 \newpage
 
@@ -83,30 +72,15 @@ Apache Jmeter \cite{jmeter} a fim de verificar a capacidade de desempenho da apl
 
 \section{Implementação} 
 
-A seguir serão apresentados detalhes do desenvolvimento das três APIs, implementadas
-nas linguagens Java, Fortran e Python, respectivamente, das instâncias Docker,
-além dos testes de carga e estresse no Jmeter.
-
 \subsection{API Java}
 
 A linguagem de programação Java \cite{java} baseia-se no paradigma da orientação a objetos,
 de tipagem forte e estática. Para criar APIs, o \textit{framework}
 frequentemente empregado é o Spring Boot \cite{spring}, que será utilizado neste projeto.
 
-\subsubsection{Inicializando o Projeto} 
 
-Para criar o nosso projeto, usamos a ferramenta \textit{spring initializr} \cite{springInt}. As configurações
-podem ser visualizadas na Figura \ref{fig:figSpring01}.
-
-\begin{figure}[ht]
-\centering
-\includegraphics[width=.5\textwidth]{figSpring01.png}
-\caption{Inicializando o projeto Spring Boot.}
-\label{fig:figSpring01}
-\end{figure}
-
-\subsubsection{Estrutura do Projeto}
-
+\subsubsection{Estrutura}
+Para criar o nosso projeto, usamos a ferramenta \textit{spring initializr} \cite{springInt}.
 Após inicializar o projeto, criamos os pacotes \textit{model}, \textit{controller}, 
 \textit{service} e \textit{repository}, que desempenharão as seguintes funções:
 \begin{itemize}
@@ -118,110 +92,80 @@ Após inicializar o projeto, criamos os pacotes \textit{model}, \textit{controll
 
 \subsubsection{Docker e Banco de Dados}
 
-Por fim, finalizamos criando o \textit{Dockerfile}, arquivo de texto com as instruções
-para constuir a imagem Docker (Figura ~\ref{fig:spring02}). Imagem é o modelo que define o ambiente e os arquivos necessário para
-criar o contêiner que será instanciado posteriormente. O arquivo está configurado em um formato que divide
-o processo em duas partes: a primeira compila o projeto Java usando o Maven
- e a segunda cria uma imagem final apenas para rodar o aplicativo.
-
-\begin{figure}[ht]
-\centering
-\includegraphics[width=.5\textwidth]{SpringDocker01.png}
-\caption{Criando o \textit{Dockerfile}.}
-\label{fig:spring02}
-\end{figure}
-
-Além disso, atualizamos o arquivo \textit{application.properties} (Figura~\ref{fig:spring03}),
-responsável por configurar aplicações desenvolvidas no \textit{Spring Boot}. Nela, adicionamos
-as credenciais de acesso e o comportamento da aplicação Java em relação ao banco de dados
-PostgreSQL.
-
-\begin{figure}[ht]
-\centering
-\includegraphics[width=.5\textwidth]{spring03.png}
-\caption{Modificando o \textit{application.properties}.}
-\label{fig:spring03}
-\end{figure}
+Por fim, criamos o \textit{Dockerfile} em dois estágios: o primeiro compila o projeto com o Maven e o segundo gera uma imagem final apenas para executar a aplicação. No \textit{application.properties}, configuramos as credenciais e o acesso ao PostgreSQL.
 
 \subsection{API Fortran}
 
-Fortran\cite{Fortran} é uma linguagem criada com fórmulas matemáticas como seu principal ingrediente. Ou seja, ela não foi criada para interagir com bancos de dados diretamente, muito menos receber e enviar requisições HTTP e agir como uma API. Esta implementação foi uma tentativa de utilizar Fortran completamente fora de seu ambiente natural. 
-
-A técnica escolhida foi utilizar a linguagem como um roteador entre bibliotecas escritas em C, Libfcgi\cite{LibFastCGI} e LibPQ\cite{LibPQ}, que são respectivamente referentes à FastCGI\cite{FastCgi} e PostgresSql\cite{postgresql}.
+Fortran\cite{Fortran} é uma linguagem criada com fórmulas matemáticas como seu principal ingrediente. Ou seja, ela não foi criada para interagir com bancos de dados diretamente, muito menos receber e enviar requisições HTTP e agir como uma API. Esta implementação foi uma tentativa de utilizar Fortran completamente fora de seu ambiente natural. A técnica escolhida foi utilizar a linguagem como um roteador entre bibliotecas escritas em C, Libfcgi\cite{LibFastCGI} e LibPQ\cite{LibPQ}, que são respectivamente referentes à FastCGI\cite{FastCgi} e PostgresSql\cite{postgresql}.
 
 \subsubsection{Definindo estrutura} 
 
-O primeiro passo foi estudar às bibliotecas escolhidas e anotar como seria o caminho puramente por chamada de função. Foi escolhido uma série de funções mais retrógradas por terem uma melhor adaptação à estrutura do Fortran. Mais especificamente, foram utilizadas as versões não thread-safe da Libfcgi, bem como as funções principais da LibPQ, somente o necessário para cumprir os requisitos de desenvolvimento e de entrega.
+O primeiro passo foi estudar às bibliotecas escolhidas e anotar como seria o caminho puramente por chamada de função. Foi escolhido uma série de funções mais retrógradas por terem uma melhor adaptação à estrutura do Fortran.
 
 \subsubsection{Ligações com o C}
 
-A mecânica chave da linguagem Fortran utilizada nessa implementação, foi a capacidade da linguagem de possibilitar a criação de interfaces Fortran que se conectam de forma quase direta com funções em código C - nesse caso, as bibliotecas. Logo, grande parte do processo de desenvolvimento, bem como onde o maior número de linhas e tempo de esforço aconteceram, foram nos módulos responsáveis por fazer a ligação do código C e do núcleo em Fortran.
-O processo em si não é complexo em si, porém requer atenção aos tipos de variáveis, uma vez que a a tipagem em Fortran deve corresponder ao tipo em C.
+A mecânica chave da linguagem Fortran utilizada nessa implementação, foi a capacidade da linguagem de possibilitar a criação de interfaces Fortran que se conectam de forma quase direta com funções em código C - nesse caso, as bibliotecas. Logo, grande parte do processo de desenvolvimento foram nos módulos responsáveis por fazer a ligação do código C e do núcleo em Fortran.
+O processo em si não é complexo, porém requer atenção aos tipos de variáveis, uma vez que a a tipagem em Fortran deve corresponder ao tipo em C.
 
 
 \subsubsection{API de fato}
 
-Após termos os módulos de ligação prontos, começamos de fato a implementação da API, tentando seguir moldes de estrutura modernos bem como o modelo REST\cite{rest}. Criou-se um módulo especificamente para lidar com a parte intermediaria das ações relacionados à tabela de usuários, e um programa principal que chama as funções dos módulos desenvolvidos como um orquestrador.
+Após termos os módulos de ligação prontos, começamos de fato a implementação da API, tentando seguir moldes de estrutura modernos bem como o modelo REST\cite{rest}. Criou-se um módulo especificamente para lidar com a parte intermediaria das ações à tabela de usuários, e um programa principal que chama as funções dos módulos como um orquestrador.
 
-Num fluxo geral de funcionamento, a conexão com o banco de dados é iniciada e então o programa entra em espera por requests em uma porta definida pelo próprio código. O programa processa um único chamado por vez por si só, mas utiliza de forks para responder à mais de um request ao mesmo tempo. Um ponto de melhoria seria a utilização de threads e multiprogramação avançada. 
+Num fluxo geral de funcionamento, a conexão com o banco de dados é iniciada e então o programa entra em espera por requests em uma porta definida. O programa processa um único chamado por vez, mas utiliza de forks para responder à mais de um request ao mesmo tempo. Um ponto de melhoria seria a utilização de threads e multiprogramação avançada. 
 
 \subsection{API Python}
 
-Python \cite{python} é uma linguagem de programação de alto nível, 
-interpretada e multiparadigma, criada por Guido van Rossum e lançada em 1991. 
-Ela prioriza a legibilidade do código, usa indentação obrigatória para definir blocos 
-e possui tipagem dinâmica. \cite{pyWiki}.
-
-Para o desenvolvimento de APIs, os \textit{frameworks} mais populares são FastAPI 
-\cite{fastapi} (utilizado neste projeto), Django \cite{django} e Flask \cite{flask}.
+Python \cite{python} é uma linguagem de programação de alto nível, interpretada e multiparadigma, criada por Guido van Rossum e lançada em 1991. Ela prioriza a legibilidade do código, usa indentação obrigatória para definir blocos e possui tipagem dinâmica \cite{pyWiki}.
 
 \subsubsection{Estrutura do Projeto}
 
-\subsection{Gateway}
+O projeto Python ficou mais simples que o da API Java. Toda a aplicação está no arquivo \texttt{main.py}, e as bibliotecas necessárias estão listadas no \texttt{requirements.txt}. Além do FastAPI, utilizamos Pydantic \cite{pydantic} para validar os dados recebidos nas requisições, como o formato do e-mail, SQLAlchemy \cite{sqlalchemy} para fazer o mapeamento da entidade \textit{User} para a tabela de usuários no banco de dados, asyncpg \cite{asyncpg} sendo responsável pela conexão com o PostgreSQL e Uvicorn \cite{uvicorn} sendo o servidor que executa a aplicação.
 
-Para permitir a escalabilidade horizontal, cada API é executada em várias réplicas idênticas, e um \textit{gateway} recebe todas as requisições e as distribui entre elas \cite{tanenbaum}. O \textit{gateway} foi implementado em Go \cite{golang}. 
 
-O algoritmo de balanceamento escolhido foi o \textit{Round Robin}: um contador atômico, incrementado a cada requisição, indica a réplica da vez (o contador módulo o número de réplicas). A escolha se justifica porque as réplicas são idênticas (mesma imagem e mesmo limite de recursos), as APIs não guardam estado entre requisições (o estado fica no PostgreSQL) e as operações do CRUD têm custo semelhante.
+\subsubsection{Docker e Banco de Dados}
 
-\subsection{Contêineres}
+Em seguida, criamos o \textit{Dockerfile}, que usa a imagem \texttt{python:3.12-slim}, instala as bibliotecas do \texttt{requirements.txt} e inicia a aplicação com o Uvicorn, utilizando dois processos por contêiner.
 
-Cada API e o \textit{gateway} possuem seu próprio \textit{Dockerfile}. Um único arquivo \texttt{docker-compose.yml} sobe todo o ambiente: o PostgreSQL 17, três réplicas de cada API e o \textit{gateway}. As APIs compartilham o banco, mas cada uma cria seu próprio esquema. Para uma comparação justa, cada réplica é limitada a 1 CPU e 512 MB de memória. O limite de conexões do PostgreSQL foi elevado de 100 para 500, pois, sob carga, os \textit{pools} de conexão das nove réplicas ultrapassariam o padrão.
+Ao iniciar, a API cria o seu próprio esquema e a tabela de usuários no PostgreSQL, caso ainda não existam; um bloqueio no banco impede que as réplicas façam isso ao mesmo tempo.
 
+\subsection{Gateway e Contêineres}
+Cada API roda em três réplicas idênticas, e um \textit{gateway} em Go \cite{golang} as distribui por \textit{Round Robin}, adequado porque as réplicas não guardam estado (ele fica no PostgreSQL) e as operações do CRUD têm custo semelhante. Um único \texttt{docker-compose.yml} sobe o PostgreSQL 17, as réplicas e o \textit{gateway}; as APIs compartilham o banco, cada uma em seu esquema, e cada réplica é limitada a 1 CPU e 1 GB de memória (na Fortran, com 4 processos FastCGI).
 
 \section{Testes e Resultados}
 
 \subsection{Metodologia}
 
-Os testes foram executados com o Apache JMeter 5.6.3 \cite{jmeter}, na mesma máquina que hospedava os contêineres (processador Intel Core 3 100U com 8 \textit{threads}, 32 GB de RAM, Fedora Linux 45 e Docker 29). Executa em laço, sem pausas, o CRUD completo: \texttt{POST}, \texttt{GET} por \textit{id}, \texttt{PUT}, \texttt{GET} da lista e \texttt{DELETE}. Como cada iteração remove o usuário que criou, a tabela não cresce durante o teste. Todas as requisições passam pelo \textit{gateway}, com três réplicas por API, e cada API foi testada separadamente.
+Os testes usaram o Apache JMeter 5.6.3 \cite{jmeter} na mesma máquina dos contêineres (Intel Core 3 100U com 8 \textit{threads}, 32 GB de RAM, Fedora Linux 45 e Docker 29). Cada usuário virtual executa em laço, sem pausas, o CRUD completo (\texttt{POST}, \texttt{GET} por \textit{id}, \texttt{PUT}, \texttt{GET} da lista e \texttt{DELETE}). Todas as requisições passam pelo \textit{gateway}, e cada API foi testada separadamente. Para que o algoritmo de senha não pesasse na comparação, as três APIs guardam a senha sem \textit{hash}.
 
-No teste de carga, o número de usuários simultâneos foi aumentado gradualmente (10, 50, 100 e 200). No teste de estresse, a carga continuou subindo (400 e 800) para identificar o ponto de saturação. Cada nível durou 60 s, com 10 s de \textit{ramp-up}, e as medições foram precedidas de 30 s de aquecimento, descartados. O tempo médio de resposta, o percentil 95 (p95), o \textit{throughput} e o percentual de erros foram obtidos dos resultados do JMeter; o consumo de CPU e memória, por amostragem do \texttt{docker stats}, somando as réplicas de cada API.
+O teste de carga usou 10, 50, 100 e 200 usuários simultâneos, e o de estresse, 400 e 800. Cada nível durou 60 s (10 s de \textit{ramp-up}), após 30 s de aquecimento descartados, e começou com a tabela vazia: como o \texttt{GET} da lista devolve todos os registros, usuários deixados por iterações interrompidas encareceriam os níveis seguintes. Tempo médio, p95 e \textit{throughput} vieram do JMeter; CPU e memória, do \texttt{docker stats}.
 
 \subsection{Resultados}
 
-A Tabela~\ref{tab:resultados} resume três níveis de carga, e a Figura~\ref{fig:resultados} mostra a evolução do \textit{throughput} e do tempo médio em todos os níveis. Nenhuma API deixou de responder: o maior percentual de erros foi de 0,2\%, na API Spring com 800 usuários. Em todos os cenários, o \textit{gateway} usou no máximo 25\% de um núcleo de CPU e não foi o gargalo.
+A Tabela~\ref{tab:resultados} resume três níveis de carga, e a Figura~\ref{fig:resultados} mostra todos. Nenhuma requisição falhou, e o \textit{gateway} usou no máximo 70\% de um núcleo, sem ser o gargalo.
 
 \begin{table}[ht]
 \centering
-\caption{Resultados com três réplicas por API. CPU em \% de um núcleo (limite de
-300\%); memória é o pico da soma das réplicas.}
+\caption{Resultados com três réplicas por API; CPU em \%
+de um núcleo; memória é o pico da réplica}
 \label{tab:resultados}
 \small
-\begin{tabular}{lrrrrrrr}
+\begin{tabular}{lrrrrrr}
 \hline
 \textbf{API} & \textbf{Usuários} & \textbf{Médio (ms)} & \textbf{p95 (ms)} &
-\textbf{Req/s} & \textbf{Erros (\%)} & \textbf{CPU (\%)} & \textbf{Mem. (MB)} \\
+\textbf{Req/s} & \textbf{CPU (\%)} & \textbf{Mem. (MB)} \\
 \hline
-\multirow{3}{*}{Python}  & 10  & 10,6   & 24    & 868,7 & 0,0 & 178 & 455  \\
-                         & 100 & 94,3   & 326   & 971,8 & 0,0 & 257 & 478  \\
-                         & 800 & 2173,0 & 7433  & 329,1 & 0,0 & 271 & 588  \\
+\multirow{3}{*}{Python}  & 10  & 10,4   & 23   & 885,8  & 180 & 457  \\
+                         & 100 & 105,6  & 361  & 868,0  & 247 & 476  \\
+                         & 800 & 1534,1 & 7289 & 466,8  & 249 & 569  \\
 \hline
-\multirow{3}{*}{Spring}  & 10  & 55,5   & 290   & 166,0 & 0,0 & 228 & 1312 \\
-                         & 100 & 444,1  & 2411  & 204,3 & 0,0 & 264 & 1395 \\
-                         & 800 & 4181,2 & 15201 & 166,3 & 0,2 & 260 & 1511 \\
+\multirow{3}{*}{Spring}  & 10  & 7,2    & 22   & 1269,4 & 95  & 1200 \\
+                         & 100 & 27,8   & 76   & 3285,2 & 167 & 1238 \\
+                         & 800 & 266,7  & 800  & 2728,5 & 186 & 1957 \\
 \hline
-\multirow{3}{*}{Fortran} & 10  & 16,5   & 56    & 556,7 & 0,0 & 18  & 17   \\
-                         & 100 & 163,2  & 538   & 560,5 & 0,0 & 18  & 20   \\
-                         & 800 & 1458,0 & 3286  & 492,8 & 0,0 & 22  & 33   \\
+\multirow{3}{*}{Fortran} & 10  & 6,9    & 21   & 1335,5 & 20  & 25   \\
+                         & 100 & 51,4   & 172  & 1780,8 & 29  & 28   \\
+                         & 800 & 441,5  & 943  & 1645,9 & 37  & 42   \\
 \hline
 \end{tabular}
 \end{table}
@@ -236,16 +180,14 @@ número de usuários simultâneos.}
 \label{fig:resultados}
 \end{figure}
 
-A API Python obteve o maior \textit{throughput}, com pico de 971,8 req/s com 100 usuários, que marca seu ponto de saturação: nesse nível, a CPU das réplicas chega a 257\% dos 300\% disponíveis. Acima disso, o desempenho se degrada: com 800 usuários, o \textit{throughput} cai para 329,1 req/s e o tempo médio passa de 2 s.
+A API Spring teve o maior \textit{throughput}, com pico de 3335,4 req/s com 50 usuários, seguida da Fortran, com pico de 2027,9 req/s com 200. Nenhuma das duas esgotou a CPU das réplicas (no máximo 186\% e 40\%, de 300\%). Já a Python saturou cedo: a CPU chegou a 247\% com 100 usuários, e o \textit{throughput} caiu para 466,8 req/s com 800.
 
-A API Fortran atingiu seu máximo, 587,6 req/s, já com 50 usuários, e manteve entre 470 e 590 req/s até 800 usuários, com a CPU das réplicas em apenas 17\% a 22\%. O limite, portanto, não é o processamento: cada réplica foi executada com um único processo FastCGI (\texttt{WORKERS=1}), que atende uma requisição por vez enquanto espera o banco. Com 100 usuários, todas as operações levaram cerca de 160 ms, independentemente do tipo, o que indica que o tempo é dominado pela fila. Em contrapartida, a API Fortran usou no máximo 33 MB de memória somando as três réplicas, contra 588 MB da Python e 1511 MB da Spring. Por montar o JSON das respostas no próprio SQL, foi também a que mais exigiu CPU do PostgreSQL (43\% a 60\% de um núcleo).
-
-A API Spring teve o menor \textit{throughput}, entre 166 e 204 req/s, e já estava saturada com 10 usuários, com a CPU das réplicas entre 228\% e 276\% dos
-300\% disponíveis. A causa está no cadastro: com 10 usuários, o \texttt{POST} levou 198 ms, contra 11 ms do \texttt{GET} por \textit{id}, porque a senha é protegida com BCrypt \cite{bcrypt}, um algoritmo deliberadamente custoso. As APIs Python e Fortran armazenam a senha com SHA-256 com \textit{salt} e em texto puro, respectivamente; nas operações de escrita, portanto, a diferença reflete mais a escolha de segurança do que o \textit{framework}. A Spring também foi a que mais consumiu memória (1,3 a 1,5 GB), em razão da JVM, e a única com erros: a partir de 400 usuários, algumas requisições, quase todas de cadastro, ultrapassaram o limite de 30 s do \textit{gateway}.
-
-Após a saturação, o tempo de resposta cresce em proporção ao número de usuários, como prevê a Lei de Little \cite{little} para um sistema com número fixo de clientes ($W \approx N/X$). Na API Spring com 800 usuários, por exemplo, $800/166 \approx 4,8$ s, próximo dos 4,2 s medidos.
+Com 10 usuários, as escritas levaram de 11 a 15 ms nas três APIs, contra 1 a 4 ms das leituras, o que aponta para um custo de gravação no PostgreSQL comum a todas. Já na memória a diferença é grande: somando as três réplicas, a Fortran usou no máximo 42 MB, contra 569 MB da Python e 1957 MB da Spring, por causa da JVM.
 
 \section{Conclusão}
+As três APIs mostraram pontos fortes distintos. Com as senhas tratadas da mesma forma, a Spring Boot teve o maior \textit{throughput} e os menores tempos de resposta sob carga, ao custo do maior consumo de memória, por causa da JVM. A Fortran ficou em segundo lugar em desempenho e foi, de longe, a mais econômica em recursos, com no máximo 42 MB de memória somando as três réplicas. A Python foi a primeira a saturar, limitada pela CPU das réplicas, e teve os maiores tempos de resposta com muitos usuários.
+
+De forma geral, cada linguagem tem suas especialidades e peculiaridades, tanto no suporte a esse tipo de aplicação quanto na eficiência.
 
 \newpage
 
