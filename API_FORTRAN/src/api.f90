@@ -12,7 +12,7 @@ PROGRAM api
 
         CALL GET_ENVIRONMENT_VARIABLE("DATABASE_URL", database_url)
         CALL GET_ENVIRONMENT_VARIABLE("WORKERS", workers_text)
-        workers = 1
+        workers = 4
         READ(workers_text, *, IOSTAT=ios) workers
         IF (ios /= 0 .OR. workers < 1) workers = 1
 

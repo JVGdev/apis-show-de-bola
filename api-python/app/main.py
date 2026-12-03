@@ -1,6 +1,4 @@
-import hashlib
 import os
-import secrets
 import socket
 from contextlib import asynccontextmanager
 from typing import Optional
@@ -55,11 +53,6 @@ class UserUpdate(BaseModel):
     password: Optional[str] = None
 
 
-def hash_password(raw: str) -> str:
-    salt = secrets.token_hex(8)
-    return f"{salt}${hashlib.sha256((salt + raw).encode()).hexdigest()}"
-
-
 def to_dict(u: User) -> dict:
     return {"id": u.id, "name": u.name, "email": u.email, "user": u.user}
 
@@ -97,8 +90,7 @@ async def health():
 
 @app.post("/users", status_code=201)
 async def create_user(data: UserIn, db: AsyncSession = Depends(get_db)):
-    u = User(name=data.name, email=data.email, user=data.user,
-             password=hash_password(data.password))
+    u = User(name=data.name, email=data.email, user=data.user, password=data.password)
     db.add(u)
     try:
         await db.commit()
@@ -135,8 +127,6 @@ async def update_user(user_id: int, data: UserUpdate, db: AsyncSession = Depends
     if not u:
         raise HTTPException(404, "usuario nao encontrado")
     changes = data.model_dump(exclude_unset=True)
-    if "password" in changes:
-        changes["password"] = hash_password(changes["password"])
     for field, value in changes.items():
         setattr(u, field, value)
     try:

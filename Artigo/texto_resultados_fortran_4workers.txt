@@ -1,0 +1,64 @@
+% Gráficos atualizados: testes/resultados/graficos/throughput.png e tempo_medio.png
+% (substituir os que estão na pasta do artigo / Overleaf)
+
+\subsection{Gateway}
+
+Cada API roda em várias réplicas idênticas, e um \textit{gateway} em Go \cite{golang} as distribui por \textit{Round Robin}, adequado porque as réplicas são idênticas, não guardam estado (ele fica no PostgreSQL) e as operações do CRUD têm custo semelhante.
+
+\subsection{Contêineres}
+
+Cada API e o \textit{gateway} têm seu próprio \textit{Dockerfile}, e um único \texttt{docker-compose.yml} sobe o PostgreSQL 17, três réplicas de cada API e o \textit{gateway}. As APIs compartilham o banco, cada uma em seu esquema, e cada réplica é limitada a 1 CPU e 512 MB de memória; na Fortran, cada réplica executa 4 processos FastCGI.
+
+\section{Testes e Resultados}
+
+\subsection{Metodologia}
+
+Os testes usaram o Apache JMeter 5.6.3 \cite{jmeter} na mesma máquina dos contêineres (Intel Core 3 100U com 8 \textit{threads}, 32 GB de RAM, Fedora Linux 45 e Docker 29). Cada usuário virtual executa em laço, sem pausas, o CRUD completo (\texttt{POST}, \texttt{GET} por \textit{id}, \texttt{PUT}, \texttt{GET} da lista e \texttt{DELETE}); como cada iteração remove o usuário que criou, a tabela não cresce. Todas as requisições passam pelo \textit{gateway}, e cada API foi testada separadamente.
+
+O teste de carga usou 10, 50, 100 e 200 usuários simultâneos, e o de estresse, 400 e 800. Cada nível durou 60 s (10 s de \textit{ramp-up}), após 30 s de aquecimento descartados. Tempo médio, p95, \textit{throughput} e erros vieram do JMeter; CPU e memória, do \texttt{docker stats}.
+
+\subsection{Resultados}
+
+A Tabela~\ref{tab:resultados} resume três níveis de carga, e a Figura~\ref{fig:resultados} mostra todos. Nenhuma API deixou de responder (o máximo de erros foi 0,2\%, na Spring com 800 usuários), e o \textit{gateway} usou no máximo 50\% de um núcleo, sem ser o gargalo.
+
+\begin{table}[ht]
+\centering
+\caption{Resultados com três réplicas por API. CPU em \% de um núcleo (limite de
+300\%); memória é o pico da soma das réplicas.}
+\label{tab:resultados}
+\small
+\begin{tabular}{lrrrrrrr}
+\hline
+\textbf{API} & \textbf{Usuários} & \textbf{Médio (ms)} & \textbf{p95 (ms)} &
+\textbf{Req/s} & \textbf{Erros (\%)} & \textbf{CPU (\%)} & \textbf{Mem. (MB)} \\
+\hline
+\multirow{3}{*}{Python}  & 10  & 10,6   & 24    & 868,7  & 0,0 & 178 & 455  \\
+                         & 100 & 94,3   & 326   & 971,8  & 0,0 & 257 & 478  \\
+                         & 800 & 2173,0 & 7433  & 329,1  & 0,0 & 271 & 588  \\
+\hline
+\multirow{3}{*}{Spring}  & 10  & 55,5   & 290   & 166,0  & 0,0 & 228 & 1312 \\
+                         & 100 & 444,1  & 2411  & 204,3  & 0,0 & 264 & 1395 \\
+                         & 800 & 4181,2 & 15201 & 166,3  & 0,2 & 260 & 1511 \\
+\hline
+\multirow{3}{*}{Fortran} & 10  & 9,0    & 22    & 1015,1 & 0,0 & 44  & 34   \\
+                         & 100 & 63,5   & 145   & 1442,0 & 0,0 & 70  & 39   \\
+                         & 800 & 637,7  & 1023  & 1136,7 & 0,0 & 67  & 51   \\
+\hline
+\end{tabular}
+\end{table}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=.49\textwidth]{throughput.png}
+\hfill
+\includegraphics[width=.49\textwidth]{tempo_medio.png}
+\caption{\textit{Throughput} (esquerda) e tempo médio de resposta (direita) por
+número de usuários simultâneos.}
+\label{fig:resultados}
+\end{figure}
+
+A API Fortran teve o melhor desempenho em todos os níveis: pico de 1442,0 req/s com 100 usuários e, com 800, ainda 1136,7 req/s com tempo médio de 638 ms. Com um único processo por réplica, ela não passava de 590 req/s; os 4 processos permitem atender outras requisições enquanto uma espera o banco. A CPU das réplicas não passou de 70\% dos 300\% disponíveis, e a memória somada ficou em até 51 MB, contra 588 MB da Python e 1511 MB da Spring. Por montar o JSON no próprio SQL, porém, ela levou o PostgreSQL a até 236\% de CPU, contra 41\% com a Python.
+
+A API Python saturou com 100 usuários (971,8 req/s, CPU das réplicas em 257\%) e, com 800, caiu para 329,1 req/s, com tempo médio acima de 2 s.
+
+A API Spring teve o menor \textit{throughput} (166 a 204 req/s) e já estava saturada com 10 usuários (CPU entre 228\% e 276\%). A causa é o cadastro: o \texttt{POST} levou 198 ms, contra 11 ms do \texttt{GET} por \textit{id}, porque a senha é protegida com BCrypt \cite{bcrypt}, deliberadamente custoso. Como a Python usa SHA-256 com \textit{salt} e a Fortran guarda a senha em texto puro, a diferença reflete mais a escolha de segurança do que o \textit{framework}. A Spring também consumiu mais memória (1,5 GB, pela JVM) e foi a única com erros: a partir de 400 usuários, algumas requisições passaram do limite de 30 s do \textit{gateway}.
