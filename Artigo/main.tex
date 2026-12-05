@@ -1,9 +1,11 @@
 \documentclass[12pt]{article}
 \usepackage{sbc-template}
-\usepackage{graphicx,url}
+\usepackage{graphicx}
+\usepackage{xurl}
 
 \usepackage[brazil]{babel}   
-\usepackage[utf8]{inputenc}  
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
 \usepackage{float}
 \usepackage{multirow}
 \usepackage{graphicx}
@@ -31,7 +33,7 @@
     \includegraphics[scale=0.25]{logo.png}}
         & \textbf{{\Large Universidade de Passo Fundo - UPF}}\\
         & \textbf{Instituto de Tecnologia - ITEC} \\
-        & Ubiquitous Computing: Clouds, Iot e Smart Environments
+        & Ubiquitous Computing: Clouds, IoT e Smart Environments
     \end{tabular}
     \par\vspace{45pt}
     \maketitle
@@ -42,11 +44,11 @@
 
 
 \begin{abstract}
-  This paper describes the development process and study of three APIs made in distinct languages: Java, Fortran and Python. After development was done, the three APIs were tested and evaluated together through the same test sequence. The results were then compared agaisn't each other in different points.
+  This paper describes the development process and study of three APIs made in distinct languages: Java, Fortran and Python. After development was done, the three APIs were tested and evaluated together through the same test sequence. The results were then compared against each other in different aspects.
 \end{abstract}
      
 \begin{resumo} 
-    Este artigo descreve o processo de desenvolvimento e estudo de três APIs em linguagens distintas: Java, Fortran e Python. Após o desenvolvimento, as três APIs foram testadas e avaliadas em conjunto sobre uma bateria de testes equivalente. Os resultados foram então comparados entre si em diversos âmbitos.
+    Este artigo descreve o processo de desenvolvimento e estudo de três APIs em linguagens distintas: Java, Fortran e Python. Após o desenvolvimento, as três APIs foram testadas e avaliadas em conjunto sob uma bateria de testes equivalente. Os resultados foram então comparados entre si em diversos âmbitos.
 \end{resumo}
 \newpage
 
@@ -55,39 +57,39 @@
 Em uma sociedade cada vez mais conectada, é de grande importância
 o estudo e a avaliação de técnicas para que os sistemas possam funcionar
 em diferentes dispositivos, de maneira unificada e transparente para os usuários.
-van Steen e Tanebaum \cite{tanenbaum} afirmam que um sistema distribuído deve parecer coerente
+van Steen e Tanenbaum \cite{tanenbaum} afirmam que um sistema distribuído deve parecer coerente
 e único.
 
-Além disso, a capacidade de uma aplicação em suportar o número de usuários que
+Além disso, a capacidade de uma aplicação de suportar o número de usuários que
 se espera que a utilize constitui um dos aspectos essenciais no desenvolvimento de aplicações distribuídas.
 Para Yang \cite{yang}, uma aplicação precisa conhecer sua capacidade de carga, pois operá-la
-sem esse entendimento, pode levá-la ao colapso por causa dos gargalos de desempenho.  
+sem esse entendimento pode levá-la ao colapso por causa dos gargalos de desempenho.
 
 Diante deste cenário, o presente trabalho tem como objetivo desenvolver, 
-e posteriormente implantar, através da plataforma Docker \cite{docker},  três 
+e posteriormente implantar, através da plataforma Docker \cite{docker}, três
 \textit{Application Programming Interfaces} (APIs), fazendo uso de linguagens de programação
 distintas. Após isso, serão realizados testes de carga e estresse, por meio da ferramenta
-Apache Jmeter \cite{jmeter} a fim de verificar a capacidade de desempenho da aplicação.
+Apache JMeter \cite{jmeter}, a fim de verificar a capacidade de desempenho das aplicações.
 
 
 \section{Implementação} 
 
 \subsection{API Java}
 
-A linguagem de programação Java \cite{java} baseia-se no paradigma da orientação a objetos,
-de tipagem forte e estática. Para criar APIs, o \textit{framework}
+A linguagem de programação Java \cite{java} baseia-se no paradigma da orientação a objetos
+e possui tipagem forte e estática. Para criar APIs, o \textit{framework}
 frequentemente empregado é o Spring Boot \cite{spring}, que será utilizado neste projeto.
 
 
 \subsubsection{Estrutura}
-Para criar o nosso projeto, usamos a ferramenta \textit{spring initializr} \cite{springInt}.
+Para criar o nosso projeto, usamos a ferramenta Spring Initializr \cite{springInt}.
 Após inicializar o projeto, criamos os pacotes \textit{model}, \textit{controller}, 
 \textit{service} e \textit{repository}, que desempenharão as seguintes funções:
 \begin{itemize}
-\item \textit{model}: Corresponde à entidade dos dados. Nela, estará contida a entidade \textit{User};
+\item \textit{model}: Corresponde à entidade dos dados. Nele, estará contida a entidade \textit{User};
 \item \textit{controller}: Recebe a solicitação externa, verifica o formato dos dados de entrada, aciona o \textit{service} e retorna a resposta. Vai receber a classe \textit{UserController};
 \item \textit{service}: Aplica as regras de negócio e realiza validações lógicas. Terá a classe \textit{UserService};
-\item \textit{repository}: É responsável pela comunicação com o banco de dados, que, neste caso, é o PostgreSQL \cite{postgresql}; nela, será incluída a \textit{interface UserRepository}.
+\item \textit{repository}: É responsável pela comunicação com o banco de dados, que, neste caso, é o PostgreSQL \cite{postgresql}; nele, será incluída a \textit{interface UserRepository}.
 \end{itemize}
 
 \subsubsection{Docker e Banco de Dados}
@@ -96,23 +98,23 @@ Por fim, criamos o \textit{Dockerfile} em dois estágios: o primeiro compila o p
 
 \subsection{API Fortran}
 
-Fortran\cite{Fortran} é uma linguagem criada com fórmulas matemáticas como seu principal ingrediente. Ou seja, ela não foi criada para interagir com bancos de dados diretamente, muito menos receber e enviar requisições HTTP e agir como uma API. Esta implementação foi uma tentativa de utilizar Fortran completamente fora de seu ambiente natural. A técnica escolhida foi utilizar a linguagem como um roteador entre bibliotecas escritas em C, Libfcgi\cite{LibFastCGI} e LibPQ\cite{LibPQ}, que são respectivamente referentes à FastCGI\cite{FastCgi} e PostgresSql\cite{postgresql}.
+Fortran \cite{Fortran} é uma linguagem criada com fórmulas matemáticas como seu principal ingrediente. Ou seja, ela não foi criada para interagir diretamente com bancos de dados, muito menos para receber e enviar requisições HTTP e agir como uma API. Esta implementação foi uma tentativa de utilizar Fortran completamente fora de seu ambiente natural. A técnica escolhida foi utilizar a linguagem como um roteador entre bibliotecas escritas em C, a libfcgi \cite{LibFastCGI} e a libpq \cite{LibPQ}, referentes, respectivamente, ao FastCGI \cite{FastCgi} e ao PostgreSQL \cite{postgresql}.
 
-\subsubsection{Definindo estrutura} 
+\subsubsection{Definindo a estrutura}
 
-O primeiro passo foi estudar às bibliotecas escolhidas e anotar como seria o caminho puramente por chamada de função. Foi escolhido uma série de funções mais retrógradas por terem uma melhor adaptação à estrutura do Fortran.
+O primeiro passo foi estudar as bibliotecas escolhidas e anotar como seria o caminho puramente por chamada de função. Foi escolhida uma série de funções mais retrógradas, por se adaptarem melhor à estrutura do Fortran.
 
 \subsubsection{Ligações com o C}
 
-A mecânica chave da linguagem Fortran utilizada nessa implementação, foi a capacidade da linguagem de possibilitar a criação de interfaces Fortran que se conectam de forma quase direta com funções em código C - nesse caso, as bibliotecas. Logo, grande parte do processo de desenvolvimento foram nos módulos responsáveis por fazer a ligação do código C e do núcleo em Fortran.
-O processo em si não é complexo, porém requer atenção aos tipos de variáveis, uma vez que a a tipagem em Fortran deve corresponder ao tipo em C.
+A mecânica-chave da linguagem Fortran utilizada nesta implementação foi a capacidade de criar interfaces Fortran que se conectam de forma quase direta com funções em código C \cite{FortranBindingC} --- neste caso, as bibliotecas. Logo, grande parte do processo de desenvolvimento concentrou-se nos módulos responsáveis por fazer a ligação entre o código C e o núcleo em Fortran.
+O processo em si não é complexo, porém requer atenção aos tipos de variáveis, uma vez que a tipagem em Fortran deve corresponder ao tipo em C.
 
 
 \subsubsection{API de fato}
 
-Após termos os módulos de ligação prontos, começamos de fato a implementação da API, tentando seguir moldes de estrutura modernos bem como o modelo REST\cite{rest}. Criou-se um módulo especificamente para lidar com a parte intermediaria das ações à tabela de usuários, e um programa principal que chama as funções dos módulos como um orquestrador.
+Após termos os módulos de ligação prontos, começamos de fato a implementação da API, tentando seguir moldes de estrutura modernos, bem como o modelo REST \cite{rest}. Criou-se um módulo especificamente para lidar com a parte intermediária das ações sobre a tabela de usuários, e um programa principal que chama as funções dos módulos como um orquestrador.
 
-Num fluxo geral de funcionamento, a conexão com o banco de dados é iniciada e então o programa entra em espera por requests em uma porta definida. O programa processa um único chamado por vez, mas utiliza de forks para responder à mais de um request ao mesmo tempo. Um ponto de melhoria seria a utilização de threads e multiprogramação avançada. 
+Num fluxo geral de funcionamento, a conexão com o banco de dados é iniciada e, então, o programa entra em espera por requisições em uma porta definida. O programa processa uma única requisição por vez, mas utiliza \textit{forks} para responder a mais de uma requisição ao mesmo tempo. Um ponto de melhoria seria a utilização de \textit{threads} e de multiprogramação avançada.
 
 \subsection{API Python}
 
@@ -120,7 +122,7 @@ Python \cite{python} é uma linguagem de programação de alto nível, interpret
 
 \subsubsection{Estrutura do Projeto}
 
-O projeto Python ficou mais simples que o da API Java. Toda a aplicação está no arquivo \texttt{main.py}, e as bibliotecas necessárias estão listadas no \texttt{requirements.txt}. Além do FastAPI, utilizamos Pydantic \cite{pydantic} para validar os dados recebidos nas requisições, como o formato do e-mail, SQLAlchemy \cite{sqlalchemy} para fazer o mapeamento da entidade \textit{User} para a tabela de usuários no banco de dados, asyncpg \cite{asyncpg} sendo responsável pela conexão com o PostgreSQL e Uvicorn \cite{uvicorn} sendo o servidor que executa a aplicação.
+O projeto Python ficou mais simples que o da API Java. Toda a aplicação está no arquivo \texttt{main.py}, e as bibliotecas necessárias estão listadas no \texttt{requirements.txt}. Além do FastAPI \cite{fastapi}, utilizamos o Pydantic \cite{pydantic}, para validar os dados recebidos nas requisições, como o formato do e-mail; o SQLAlchemy \cite{sqlalchemy}, para mapear a entidade \textit{User} para a tabela de usuários no banco de dados; o asyncpg \cite{asyncpg}, responsável pela conexão com o PostgreSQL; e o Uvicorn \cite{uvicorn}, servidor que executa a aplicação.
 
 
 \subsubsection{Docker e Banco de Dados}
@@ -130,7 +132,7 @@ Em seguida, criamos o \textit{Dockerfile}, que usa a imagem \texttt{python:3.12-
 Ao iniciar, a API cria o seu próprio esquema e a tabela de usuários no PostgreSQL, caso ainda não existam; um bloqueio no banco impede que as réplicas façam isso ao mesmo tempo.
 
 \subsection{Gateway e Contêineres}
-Cada API roda em três réplicas idênticas, e um \textit{gateway} em Go \cite{golang} as distribui por \textit{Round Robin}, adequado porque as réplicas não guardam estado (ele fica no PostgreSQL) e as operações do CRUD têm custo semelhante. Um único \texttt{docker-compose.yml} sobe o PostgreSQL 17, as réplicas e o \textit{gateway}; as APIs compartilham o banco, cada uma em seu esquema, e cada réplica é limitada a 1 CPU e 1 GB de memória (na Fortran, com 4 processos FastCGI).
+Cada API roda em três réplicas idênticas, e um \textit{gateway} em Go \cite{golang} distribui as requisições entre elas por \textit{Round Robin}, algoritmo adequado porque as réplicas não guardam estado (ele fica no PostgreSQL) e as operações do CRUD têm custo semelhante. Um único \texttt{docker-compose.yml} sobe o PostgreSQL 17, as réplicas e o \textit{gateway}; as APIs compartilham o banco, cada uma em seu esquema, e cada réplica é limitada a 1 CPU e 1 GB de memória (na Fortran, com 4 processos FastCGI).
 
 \section{Testes e Resultados}
 
@@ -147,7 +149,7 @@ A Tabela~\ref{tab:resultados} resume três níveis de carga, e a Figura~\ref{fig
 \begin{table}[ht]
 \centering
 \caption{Resultados com três réplicas por API; CPU em \%
-de um núcleo; memória é o pico da réplica}
+de um núcleo (limite de 300\%); memória é o pico da soma das réplicas}
 \label{tab:resultados}
 \small
 \begin{tabular}{lrrrrrr}
@@ -182,7 +184,7 @@ número de usuários simultâneos.}
 
 A API Spring teve o maior \textit{throughput}, com pico de 3335,4 req/s com 50 usuários, seguida da Fortran, com pico de 2027,9 req/s com 200. Nenhuma das duas esgotou a CPU das réplicas (no máximo 186\% e 40\%, de 300\%). Já a Python saturou cedo: a CPU chegou a 247\% com 100 usuários, e o \textit{throughput} caiu para 466,8 req/s com 800.
 
-Com 10 usuários, as escritas levaram de 11 a 15 ms nas três APIs, contra 1 a 4 ms das leituras, o que aponta para um custo de gravação no PostgreSQL comum a todas. Já na memória a diferença é grande: somando as três réplicas, a Fortran usou no máximo 42 MB, contra 569 MB da Python e 1957 MB da Spring, por causa da JVM.
+Com 10 usuários, as escritas levaram de 11 a 15 ms nas três APIs, contra 1 a 4 ms das leituras, o que aponta para um custo de gravação no PostgreSQL comum a todas. Já na memória, a diferença é grande: somando as três réplicas, a Fortran usou no máximo 42 MB, contra 569 MB da Python e 1957 MB da Spring, por causa da JVM.
 
 \section{Conclusão}
 As três APIs mostraram pontos fortes distintos. Com as senhas tratadas da mesma forma, a Spring Boot teve o maior \textit{throughput} e os menores tempos de resposta sob carga, ao custo do maior consumo de memória, por causa da JVM. A Fortran ficou em segundo lugar em desempenho e foi, de longe, a mais econômica em recursos, com no máximo 42 MB de memória somando as três réplicas. A Python foi a primeira a saturar, limitada pela CPU das réplicas, e teve os maiores tempos de resposta com muitos usuários.
